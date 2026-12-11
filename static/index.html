@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a0b10">
+  <meta name="robots" content="noindex">
+  <title>Pose Party</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="player.css">
+</head>
+<body class="player">
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow">Annual party</p>
+        <h1 id="game-title">Pose Party</h1>
+      </div>
+      <button class="lang" id="lang" type="button">中文</button>
+    </header>
+
+    <section class="card play-card" id="play">
+      <div id="waiting" class="waiting hidden">
+        <div class="lanterns" aria-hidden="true"><span class="lantern"></span><span class="lantern"></span><span class="lantern"></span></div>
+        <h2 data-i18n="waitingTitle">Almost time</h2>
+        <p data-i18n="waiting">Waiting for the host to put the pose up. Keep this page open.</p>
+      </div>
+
+      <div id="ready">
+        <h2 data-i18n="copy">Copy this pose</h2>
+        <p class="hint" data-i18n="hint">Match the body pose in the photo. One person, head to feet in frame.</p>
+        <div class="frame">
+          <img id="reference" alt="">
+        </div>
+        <p class="note" id="updated"></p>
+
+        <form id="form">
+          <div class="field">
+            <label for="name" data-i18n="name">Name or nickname</label>
+            <input id="name" name="name" type="text" maxlength="24" autocomplete="nickname" data-i18n-placeholder="namePh" placeholder="What should the host call you?">
+          </div>
+          <div class="actions">
+            <button class="primary" id="take" type="button" data-i18n="take">Take photo</button>
+            <button class="ghost" id="choose" type="button" data-i18n="choose">Choose photo</button>
+          </div>
+          <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+          <input id="library" type="file" accept="image/*" hidden>
+          <figure class="preview hidden" id="preview">
+            <figcaption data-i18n="yourPhoto">Your photo</figcaption>
+            <img id="preview-img" alt="">
+            <div class="send-row">
+              <button class="primary" id="send" type="submit" data-i18n="send">Send to the host</button>
+              <button class="ghost" id="change" type="button" data-i18n="change">Change photo</button>
+            </div>
+          </figure>
+          <p class="alert" id="form-alert" role="alert"></p>
+        </form>
+      </div>
+      <p class="privacy" data-i18n="privacy">Your photo stays on the party computer until the host clears the game.</p>
+    </section>
+
+    <section class="card done-card hidden" id="done">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M16 34l10 10 22-24" stroke="#2b1218" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 data-i18n="doneTitle">You're in</h2>
+      <p data-i18n="doneBody">The host has your photo. Enjoy the party.</p>
+      <button class="primary" id="again" type="button" data-i18n="again">Send another</button>
+    </section>
+  </div>
+  <script src="player.js"></script>
+</body>
+</html>

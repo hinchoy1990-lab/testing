@@ -1,0 +1,192 @@
+@font-face {
+  font-family: "Fraunces Party";
+  src: url("fonts/fraunces-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit Party";
+  src: url("fonts/outfit-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit Party";
+  src: url("fonts/outfit-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit Party";
+  src: url("fonts/outfit-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --wine: #1a0b10;
+  --wine-deep: #12070b;
+  --crimson: #c4354e;
+  --crimson-deep: #8d2438;
+  --gold: #f0c56a;
+  --gold-deep: #c4922e;
+  --cream: #fff6ea;
+  --cream-2: #ffe9cf;
+  --ink: #2b1218;
+  --muted: #7a564c;
+  --line: rgba(43, 18, 24, 0.12);
+  --good: #0e7a46;
+  --mid: #a15c12;
+  --low: #b4233c;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  --font: "Outfit Party", "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --display: "Fraunces Party", "Songti TC", "PMingLiU", Palatino, serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  color: var(--cream);
+  font-family: var(--font);
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(240, 197, 106, 0.28), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 110% 8%, rgba(196, 53, 78, 0.55), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% 120%, rgba(240, 197, 106, 0.12), transparent 45%),
+    var(--wine);
+}
+
+button, input { font-family: inherit; }
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 22px 0 calc(28px + env(safe-area-inset-bottom));
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(34px, 6vw, 58px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.lang {
+  flex: none;
+  border: 1px solid rgba(240, 197, 106, 0.7);
+  background: transparent;
+  color: var(--gold);
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 0 14px;
+  font-weight: 700;
+}
+
+.card {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.primary, .ghost, .danger {
+  min-height: 52px;
+  border-radius: 16px;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  border: 0;
+}
+
+.primary {
+  background: linear-gradient(180deg, #f6d48a, var(--gold-deep));
+  color: var(--ink);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid rgba(43, 18, 24, 0.25);
+}
+
+.danger {
+  background: transparent;
+  color: var(--low);
+  border: 1.5px solid rgba(180, 35, 60, 0.35);
+}
+
+.primary:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+input[type="text"], input[type="password"] {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: white;
+  color: var(--ink);
+  font-size: 16px;
+  padding: 0 14px;
+}
+
+.alert {
+  margin: 12px 0 0;
+  color: var(--low);
+  font-weight: 700;
+}
+
+.muted { color: var(--muted); }
+
+.hidden { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

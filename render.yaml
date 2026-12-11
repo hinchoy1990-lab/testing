@@ -1,0 +1,21 @@
+# Render Blueprint. A persistent disk keeps photos and the PIN across deploys.
+# Render only attaches a disk to a paid web service, so this uses the Starter plan.
+# Free instances have an ephemeral disk: everything in POSE_PARTY_DATA is lost
+# on restart, redeploy, or after the free instance spins down.
+services:
+  - type: web
+    name: pose-party
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/public
+    envVars:
+      - key: POSE_PARTY_PIN
+        sync: false
+      - key: POSE_PARTY_TITLE
+        value: Annual Party Pose Match
+      - key: POSE_PARTY_DATA
+        value: /var/data
+    disk:
+      name: pose-party-data
+      mountPath: /var/data
+      sizeGB: 1
